@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-mdg
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mdgmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-mdg")
+  (:iri-base "https://itonami.cloud/ns/mdg-market-entry-compliance#")
+
+  (class :mdg-market-entry-compliance/EligibilityActor
+    (:extends [:kotoba/Resource])
+    (:implements [:mdg-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mdg-market-entry-compliance/entityId)
+    (:required [:mdg-market-entry-compliance/entityId :mdg-market-entry-compliance/legalForm :mdg-market-entry-compliance/nif :mdg-market-entry-compliance/rcsNumber :mdg-market-entry-compliance/isIneligible :mdg-market-entry-compliance/lastScreenedAt :mdg-market-entry-compliance/operationId :mdg-market-entry-compliance/governorId])
+    (:invariant "An EligibilityActor must have either a nif or rcsNumber populated; isIneligible must be explicitly set after every screening run.")
+    (:meaning "governed-eligibility-entity"))
+
+  (class :mdg-market-entry-compliance/ProcurementPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:mdg-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mdg-market-entry-compliance/phaseId)
+    (:required [:mdg-market-entry-compliance/phaseId :mdg-market-entry-compliance/phaseCode :mdg-market-entry-compliance/sequenceOrder :mdg-market-entry-compliance/isMandatory :mdg-market-entry-compliance/startedAt :mdg-market-entry-compliance/operationId])
+    (:invariant "sequenceOrder values must be unique and contiguous within a procurement lifecycle; isMandatory phases cannot be skipped.")
+    (:meaning "ordered-phase-node"))
+
+  (class :mdg-market-entry-compliance/ComplianceGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:mdg-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mdg-market-entry-compliance/governorId)
+    (:required [:mdg-market-entry-compliance/governorId :mdg-market-entry-compliance/jurisdictionIso3166 :mdg-market-entry-compliance/governorVersion :mdg-market-entry-compliance/isActive :mdg-market-entry-compliance/lastAuditAt])
+    (:invariant "jurisdictionIso3166 must equal 'MDG'; isActive must be true before any audit-ledger write is accepted.")
+    (:meaning "orchestration-authority"))
+
+  (class :mdg-market-entry-compliance/MarketEntryOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:mdg-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mdg-market-entry-compliance/operationId)
+    (:required [:mdg-market-entry-compliance/operationId :mdg-market-entry-compliance/status :mdg-market-entry-compliance/simulatedScore :mdg-market-entry-compliance/completedAt :mdg-market-entry-compliance/governorId])
+    (:invariant "status transitions must follow the state machine (pending → in-progress → completed|rejected); completedAt must be null unless status is com")
+    (:meaning "lifecycle-operation-instance"))
+
+  (class :mdg-market-entry-compliance/StatuteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:mdg-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mdg-market-entry-compliance/statuteId)
+    (:required [:mdg-market-entry-compliance/statuteId :mdg-market-entry-compliance/articleNumber :mdg-market-entry-compliance/legalInstrument :mdg-market-entry-compliance/isEnforced :mdg-market-entry-compliance/enactedAt :mdg-market-entry-compliance/phaseId])
+    (:invariant "articleNumber must match the pattern 'Article 'd+( §[IVX]+)?'; isEnforced must be true for any statute referenced by an active ProcurementPh")
+    (:meaning "regulatory-reference"))
+
+  (class :mdg-market-entry-compliance/CultureFact
+    (:extends [:kotoba/Resource])
+    (:implements [:mdg-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :mdg-market-entry-compliance/factId)
+    (:required [:mdg-market-entry-compliance/factId :mdg-market-entry-compliance/factCategory :mdg-market-entry-compliance/sourceUrl :mdg-market-entry-compliance/isVerified :mdg-market-entry-compliance/verifiedAt])
+    (:invariant "sourceUrl must be a valid HTTPS URL; isVerified must be false until verifiedAt is set.")
+    (:meaning "jurisdictional-context-fact"))
+
+  (relation :mdg-market-entry-compliance/governorOverseesOperation
+    (:from :mdg-market-entry-compliance/ComplianceGovernor)
+    (:to :mdg-market-entry-compliance/MarketEntryOperation)
+    (:foreign-key :mdg-market-entry-compliance/governorId))
+
+  (relation :mdg-market-entry-compliance/operationReferencesPhase
+    (:from :mdg-market-entry-compliance/MarketEntryOperation)
+    (:to :mdg-market-entry-compliance/ProcurementPhase)
+    (:foreign-key :mdg-market-entry-compliance/operationId))
+
+  (relation :mdg-market-entry-compliance/operationInvolvesActor
+    (:from :mdg-market-entry-compliance/MarketEntryOperation)
+    (:to :mdg-market-entry-compliance/EligibilityActor)
+    (:foreign-key :mdg-market-entry-compliance/operationId))
+
+  (relation :mdg-market-entry-compliance/phaseValidatedByStatute
+    (:from :mdg-market-entry-compliance/ProcurementPhase)
+    (:to :mdg-market-entry-compliance/StatuteRecord)
+    (:foreign-key :mdg-market-entry-compliance/phaseId))
+
+  (relation :mdg-market-entry-compliance/actorScreenedByGovernor
+    (:from :mdg-market-entry-compliance/ComplianceGovernor)
+    (:to :mdg-market-entry-compliance/EligibilityActor)
+    (:foreign-key :mdg-market-entry-compliance/governorId))
+
+  (action :mdg-market-entry-compliance/screen-actor-eligibility
+    (:target :mdg-market-entry-compliance/EligibilityActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the ARMP ineligibility-list check (Article 90 §IX-X) against an eligibility actor and updates the isIneligible flag and lastScreenedAt timestamp."))
+
+  (action :mdg-market-entry-compliance/advance-procurement-phase
+    (:target :mdg-market-entry-compliance/ProcurementPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a procurement phase to its next sequential phase, validating that the required statute provisions are enforced before allowing the transition."))
+
+  (action :mdg-market-entry-compliance/initiate-market-entry-operation
+    (:target :mdg-market-entry-compliance/MarketEntryOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new market-entry operation, links it to the compliance governor, and sets the initial status to pending."))
+
+  (action :mdg-market-entry-compliance/run-simulated-advisory
+    (:target :mdg-market-entry-compliance/MarketEntryOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the marketentryllm mock advisor simulation against the operation and writes the resulting simulatedScore."))
+
+  (action :mdg-market-entry-compliance/verify-culture-fact
+    (:target :mdg-market-entry-compliance/CultureFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-verifies a culture fact against its authoritative source URL and updates the isVerified flag and verifiedAt timestamp."))
+
+)
