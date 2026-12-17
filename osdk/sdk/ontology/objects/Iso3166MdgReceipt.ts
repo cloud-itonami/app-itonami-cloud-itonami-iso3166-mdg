@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { Iso3166MdgSchemeEntry } from './Iso3166MdgSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -14,23 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CultureFact {
+export namespace Iso3166MdgReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'factCategory'
-    | 'factId'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'sourceUrl'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
     | 'verifiedAt';
 
-  export type Links = {};
+  export interface Links {
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166MdgSchemeEntry>;
+  }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,33 +64,45 @@ export namespace CultureFact {
     /**
      *   property status: active
      *
-     *   display name: 'FactCategory'
-     */
-    readonly factCategory: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FactId'
-     */
-    readonly factId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'ReceiptId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,35 +124,35 @@ export namespace CultureFact {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CultureFact, CultureFact.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MdgReceipt, Iso3166MdgReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CultureFact.Props = keyof CultureFact.Props,
-  > = $Osdk.Instance<CultureFact, OPTIONS, K>;
+    K extends keyof Iso3166MdgReceipt.Props = keyof Iso3166MdgReceipt.Props,
+  > = $Osdk.Instance<Iso3166MdgReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CultureFact.Props = keyof CultureFact.Props,
+    K extends keyof Iso3166MdgReceipt.Props = keyof Iso3166MdgReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CultureFact extends $ObjectTypeDefinition {
+export interface Iso3166MdgReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CultureFact';
-  primaryKeyApiName: 'factId';
+  apiName: 'Iso3166MdgReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CultureFact.ObjectSet;
-    props: CultureFact.Props;
-    linksType: CultureFact.Links;
-    strictProps: CultureFact.StrictProps;
-    requiredProps: 'factId';
-    apiName: 'CultureFact';
-    description: 'A governed cultural or contextual fact from the culture/facts.cljk catalog, providing jurisdiction-specific metadata for market-entry decisions.';
-    displayName: 'Culture Fact';
+    objectSet: Iso3166MdgReceipt.ObjectSet;
+    props: Iso3166MdgReceipt.Props;
+    linksType: Iso3166MdgReceipt.Links;
+    strictProps: Iso3166MdgReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166MdgReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-MDG.';
+    displayName: 'ISO3166-MDG Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -136,16 +160,24 @@ export interface CultureFact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      schemeEntry: $ObjectMetadata.Link<Iso3166MdgSchemeEntry, false>;
+    };
     pluralDisplayName: '';
-    primaryKeyApiName: 'factId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,33 +199,45 @@ export interface CultureFact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FactCategory'
-       */
-      factCategory: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FactId'
-       */
-      factId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'ReceiptId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,21 +257,21 @@ export interface CultureFact extends $ObjectTypeDefinition {
        */
       verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CultureFact';
+    rid: 'ri.Iso3166MdgReceipt';
     status: 'ACTIVE';
-    titleProperty: 'factId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CultureFact = {
+export const Iso3166MdgReceipt = {
   type: 'object',
-  apiName: 'CultureFact',
+  apiName: 'Iso3166MdgReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'factId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CultureFact',
+    rid: 'ri.Iso3166MdgReceipt',
   },
-} satisfies CultureFact & { internalDoNotUseMetadata: { rid: string } } as CultureFact;
+} satisfies Iso3166MdgReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166MdgReceipt;
