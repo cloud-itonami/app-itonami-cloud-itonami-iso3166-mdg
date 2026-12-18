@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceGovernor } from './ComplianceGovernor.js';
-import type { ProcurementPhase } from './ProcurementPhase.js';
-import type { EligibilityActor } from './EligibilityActor.js';
+import type { Iso3166MdgConceptNode } from './Iso3166MdgConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MarketEntryOperation {
+export namespace Iso3166MdgCrosswalkEdge {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'operationId'
-    | 'simulatedScore'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingGovernor: $SingleLinkAccessor<ComplianceGovernor>;
-    readonly involvedActors: EligibilityActor.ObjectSet;
-    readonly phaseReferences: ProcurementPhase.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166MdgConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,27 +82,33 @@ export namespace MarketEntryOperation {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SimulatedScore'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly simulatedScore: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetConceptCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,35 +124,35 @@ export namespace MarketEntryOperation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MarketEntryOperation, MarketEntryOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166MdgCrosswalkEdge, Iso3166MdgCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntryOperation.Props = keyof MarketEntryOperation.Props,
-  > = $Osdk.Instance<MarketEntryOperation, OPTIONS, K>;
+    K extends keyof Iso3166MdgCrosswalkEdge.Props = keyof Iso3166MdgCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166MdgCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntryOperation.Props = keyof MarketEntryOperation.Props,
+    K extends keyof Iso3166MdgCrosswalkEdge.Props = keyof Iso3166MdgCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MarketEntryOperation extends $ObjectTypeDefinition {
+export interface Iso3166MdgCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MarketEntryOperation';
-  primaryKeyApiName: 'operationId';
+  apiName: 'Iso3166MdgCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MarketEntryOperation.ObjectSet;
-    props: MarketEntryOperation.Props;
-    linksType: MarketEntryOperation.Links;
-    strictProps: MarketEntryOperation.StrictProps;
-    requiredProps: 'operationId';
-    apiName: 'MarketEntryOperation';
-    description: 'A single market-entry operation instance managed by the compliance governor, tracking the full lifecycle from registration through procurement participation.';
-    displayName: 'Market-Entry Operation';
+    objectSet: Iso3166MdgCrosswalkEdge.ObjectSet;
+    props: Iso3166MdgCrosswalkEdge.Props;
+    linksType: Iso3166MdgCrosswalkEdge.Links;
+    strictProps: Iso3166MdgCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166MdgCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-MDG concepts to external registries.';
+    displayName: 'ISO3166-MDG Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,32 +160,42 @@ export interface MarketEntryOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingGovernor: $ObjectMetadata.Link<ComplianceGovernor, false>;
-      involvedActors: $ObjectMetadata.Link<EligibilityActor, true>;
-      phaseReferences: $ObjectMetadata.Link<ProcurementPhase, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166MdgConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,27 +217,33 @@ export interface MarketEntryOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'OntologyVerificationState'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SimulatedScore'
+       *   display name: 'RepositoryAnchorId'
        */
-      simulatedScore: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetConceptCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,21 +257,21 @@ export interface MarketEntryOperation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MarketEntryOperation';
+    rid: 'ri.Iso3166MdgCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MarketEntryOperation = {
+export const Iso3166MdgCrosswalkEdge = {
   type: 'object',
-  apiName: 'MarketEntryOperation',
+  apiName: 'Iso3166MdgCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MarketEntryOperation',
+    rid: 'ri.Iso3166MdgCrosswalkEdge',
   },
-} satisfies MarketEntryOperation & { internalDoNotUseMetadata: { rid: string } } as MarketEntryOperation;
+} satisfies Iso3166MdgCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166MdgCrosswalkEdge;
